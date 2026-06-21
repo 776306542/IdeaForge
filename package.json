@@ -1,0 +1,15 @@
+{
+  "name": "ideaforge",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "build": "npm --prefix frontend run build",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "cd backend && python -m uvicorn app.main:app --reload",
+    "check:backend": "python -m compileall backend\\app"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.3"
+  }
+}
